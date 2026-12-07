@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe08a"><title><%= title %></title>
+<%- include('partials/fonts') %>
+  <link rel="icon" href="/img/icon-parcel-waiting.png"><link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/my-pages.js"></script>
+  <link rel="stylesheet" href="/parcel-pages.css"><link rel="stylesheet" href="/staff-nav.css"><link rel="stylesheet" href="/fonts.css">
+</head>
+<body data-page="my-account">  <%- include('partials/header') %>
+<div id="access" class="access" hidden role="status">กำลังตรวจสอบบัญชี…</div><main id="page"><%- include('partials/navigation') %><div class="page-heading"><div><span class="eyebrow">YOUR LITTLE PARCEL PAL</span><h1>ข้อมูลบัญชีของฉัน</h1></div><button id="reload" class="text-button">↻ โหลดข้อมูลใหม่</button></div><p id="error" class="error" role="alert" hidden></p><p id="loading" class="hint" hidden role="status">กำลังโหลด…</p><div id="content"><section class="panel page-panel form-panel"><div class="detail-heading"><h2>บ้านของฉัน ♡</h2><img src="/img/mascot-welcome.png" width="100" height="100" alt=""></div><dl id="details" class="details"><% for (const [label, value] of [['ชื่อ', user.full_name], ['อีเมล', user.email], ['ห้องพักปัจจุบัน', user.room_number], ['ชั้น', user.floor]]) { %><div><dt><%= label %></dt><dd><%= value ?? '—' %></dd></div><% } %></dl><p class="room-note">หากต้องการแก้ไขชื่อ อีเมล หรือข้อมูลห้องพัก กรุณาติดต่อเจ้าหน้าที่หอพัก</p><button id="account-logout" class="secondary">ออกจากระบบ ↗</button></section></div><footer>DormBox · กล่องเล็ก ๆ ที่เราใส่ใจ ♡</footer></main></body></html>

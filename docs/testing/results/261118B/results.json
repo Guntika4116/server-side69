@@ -1,0 +1,1735 @@
+{
+  "results": [
+    {
+      "id": "AUTH-01",
+      "status": "Pass",
+      "actual": "Both protected pages redirected to / without private data."
+    },
+    {
+      "id": "AUTH-02",
+      "status": "Pass",
+      "actual": {
+        "status": 401,
+        "error": "อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชีถูกปิดใช้งาน"
+      }
+    },
+    {
+      "id": "AUTH-03",
+      "status": "Pass",
+      "actual": {
+        "loginStatus": 200,
+        "cookies": [
+          {
+            "name": "dormbox.sid",
+            "httpOnly": true,
+            "sameSite": "Lax",
+            "secure": false,
+            "expires": 1795017600.633319
+          }
+        ],
+        "refreshPersisted": true
+      }
+    },
+    {
+      "id": "ROOM-01",
+      "status": "Pass",
+      "actual": {
+        "rooms": {
+          "01": {
+            "status": 201,
+            "body": {
+              "message": "เพิ่มห้องสำเร็จ",
+              "room": {
+                "id": 8,
+                "room_number": "T-261118B-01",
+                "floor": 9
+              }
+            }
+          },
+          "02": {
+            "status": 201,
+            "body": {
+              "message": "เพิ่มห้องสำเร็จ",
+              "room": {
+                "id": 9,
+                "room_number": "T-261118B-02",
+                "floor": 9
+              }
+            }
+          },
+          "DEL": {
+            "status": 201,
+            "body": {
+              "message": "เพิ่มห้องสำเร็จ",
+              "room": {
+                "id": 10,
+                "room_number": "T-261118B-DEL",
+                "floor": 9
+              }
+            }
+          }
+        },
+        "afterRefresh": [
+          "T-261118B-01\t9\t\nแก้ไข\nลบห้อง",
+          "T-261118B-02\t9\t\nแก้ไข\nลบห้อง",
+          "T-261118B-DEL\t9\t\nแก้ไข\nลบห้อง"
+        ]
+      }
+    },
+    {
+      "id": "ROOM-02",
+      "status": "Pass",
+      "actual": {
+        "duplicateStatus": 409,
+        "invalid": [
+          {
+            "value": "0",
+            "valid": false,
+            "message": "Value must be greater than or equal to 1."
+          },
+          {
+            "value": "1.5",
+            "valid": false,
+            "message": "Please enter a valid value. The two nearest valid values are 1 and 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ROOM-03",
+      "status": "Pass",
+      "actual": {
+        "edited": "T-261118B-DEL\t10\t\nแก้ไข\nลบห้อง",
+        "canceled": "T-261118B-DEL\t10\t\nแก้ไข\nลบห้อง",
+        "deleteStatus": 204
+      }
+    },
+    {
+      "id": "RES-01",
+      "status": "Pass",
+      "actual": {
+        "invalidEmail": {
+          "valid": false,
+          "message": "Please include an '@' in the email address. 'invalid' is missing an '@'."
+        },
+        "invalidPassword": {
+          "valid": false,
+          "message": "Please lengthen this text to 12 characters or more (you are currently using 11 characters)."
+        }
+      }
+    },
+    {
+      "id": "RES-02",
+      "status": "Pass",
+      "actual": {
+        "users": {
+          "A": {
+            "status": 201,
+            "url": "/resident-edit.html?id=6"
+          },
+          "B": {
+            "status": 201,
+            "url": "/resident-edit.html?id=7"
+          }
+        },
+        "duplicateStatus": 409,
+        "searches": [
+          {
+            "q": "ทดสอบ A 261118B",
+            "text": "ทดสอบ A 261118B\te2e.a.261118b@example.test\tT-261118B-01\t✓ ใช้งาน\tแก้ไข →"
+          },
+          {
+            "q": "e2e.a.261118B@example.test",
+            "text": "ทดสอบ A 261118B\te2e.a.261118b@example.test\tT-261118B-01\t✓ ใช้งาน\tแก้ไข →"
+          },
+          {
+            "q": "T-261118B-01",
+            "text": "ทดสอบ A 261118B\te2e.a.261118b@example.test\tT-261118B-01\t✓ ใช้งาน\tแก้ไข →"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PAR-01",
+      "status": "Pass",
+      "actual": {
+        "A": {
+          "status": 201,
+          "room": "ผู้รับ: ทดสอบ A 261118B · ห้อง T-261118B-01",
+          "url": "http://localhost:3000/parcel-detail.html?id=7",
+          "body": "เจ้าหน้าที่ DormBox\nเจ้าหน้าที่ DormBox\nออกจากระบบ ↗\nภาพรวม\nพัสดุ\nผู้พักอาศัย\nห้องพัก\nภาพรวม\n/\nรายการพัสดุ\nEVERY LITTLE DETAIL\nรายละเอียดพัสดุ\n↻ โหลดข้อมูลใหม่\n◷ รอรับ\nE2E-261118B-001\n\nFlash\n\nผู้รับ\nทดสอบ A 261118B\nห้อง ณ วันที่รับเข้า\nT-261118B-01\nวันเวลารับเข้า\n18 พ.ย. 2569 15:02\nเจ้าหน้าที่ผู้รับเข้า\nเจ้าหน้าที่ DormBox\nวันเวลารับออก\n—\nเจ้าหน้าที่ผู้ยืนยันรับออก\n—\nหมายเหตุ\nE2E note\nแก้ไขข้อมูล\nยืนยันรับออก →\nDormBox · รับฝากความสุขทุกกล่อง ♡"
+        },
+        "B": {
+          "status": 201,
+          "room": "ผู้รับ: ทดสอบ B 261118B · ห้อง T-261118B-02",
+          "url": "http://localhost:3000/parcel-detail.html?id=8",
+          "body": "เจ้าหน้าที่ DormBox\nเจ้าหน้าที่ DormBox\nออกจากระบบ ↗\nภาพรวม\nพัสดุ\nผู้พักอาศัย\nห้องพัก\nภาพรวม\n/\nรายการพัสดุ\nEVERY LITTLE DETAIL\nรายละเอียดพัสดุ\n↻ โหลดข้อมูลใหม่\n◷ รอรับ\nE2E-261118B-002\n\nKerry\n\nผู้รับ\nทดสอบ B 261118B\nห้อง ณ วันที่รับเข้า\nT-261118B-02\nวันเวลารับเข้า\n18 พ.ย. 2569 15:02\nเจ้าหน้าที่ผู้รับเข้า\nเจ้าหน้าที่ DormBox\nวันเวลารับออก\n—\nเจ้าหน้าที่ผู้ยืนยันรับออก\n—\nหมายเหตุ\nไม่มีหมายเหตุ\nแก้ไขข้อมูล\nยืนยันรับออก →\nDormBox · รับฝากความสุขทุกกล่อง ♡"
+        }
+      }
+    },
+    {
+      "id": "PAR-02",
+      "status": "Pass",
+      "actual": {
+        "blank": "กรุณากรอกเลขพัสดุและบริษัทขนส่ง",
+        "duplicateStatus": 409
+      }
+    },
+    {
+      "id": "PAR-03",
+      "status": "Pass",
+      "actual": {
+        "found": "E2E-261118B-001\nFlash\n\tทดสอบ A 261118B\tT-261118B-01\t◷ รอรับ\tเปิดดู →",
+        "filtered": "",
+        "dashboard": "เจ้าหน้าที่ DormBox\nเจ้าหน้าที่ DormBox\nออกจากระบบ ↗\nYOUR DAILY PARCEL CORNER\nภาพรวมของหอเรา :)\nภาพรวม\nพัสดุ\nผู้พักอาศัย\nห้องพัก\n18 พฤศจิกายน 2569\n↻ อัปเดตข้อมูล\nพัสดุรอรับ\n4\nกล่องที่รอเจ้าของมารับ ↗\nรับแล้ว\n1\nส่งถึงมือเจ้าของแล้ว ↗\nกล่องใหม่มาแล้ว?\n\nฝากน้องกล่องจดไว้ให้ได้เลย\n\n＋ บันทึกพัสดุเข้า\nอัปเดต 18 พ.ย. 69 15:02\nพัสดุเข้าล่าสุด\n\n5 รายการล่าสุด เรียงตามเวลารับเข้า\n\nดูรายการทั้งหมด\n→\nพัสดุเข้าล่าสุด\nเลขพัสดุ / ขนส่ง\tผู้รับ\tห้อง\tรับเข้าเมื่อ\tสถานะ\nE2E-261118B-002\nKerry\n\tทดสอบ B 261118B\tT-261118B-02\t18 พ.ย. 69 15:02\t◷ รอรับ\nE2E-261118B-001\nFlash\n\tทดสอบ A 261118B\tT-261118B-01\t18 พ.ย. 69 15:02\t◷ รอรับ\n1234AAA-TH\nไปรษณีย์ไทย\n\tน้องออม\t102\t16 พ.ย. 69 14:08\t◷ รอรับ\nTEST-DB-0002\nFlash Express\n\tน้ำขิง ทดสอบ\t203\t8 พ.ย. 69 20:22\t✓ รับแล้ว\nTEST-DB-0001\nFlash Express\n\tน้ำขิง ทดสอบ\t203\t8 พ.ย. 69 20:19\t◷ รอรับ"
+      }
+    },
+    {
+      "id": "PAR-04",
+      "status": "Pass",
+      "actual": "เจ้าหน้าที่ DormBox\nเจ้าหน้าที่ DormBox\nออกจากระบบ ↗\nภาพรวม\nพัสดุ\nผู้พักอาศัย\nห้องพัก\nภาพรวม\n/\nรายการพัสดุ\nEVERY LITTLE DETAIL\nรายละเอียดพัสดุ\n↻ โหลดข้อมูลใหม่\n◷ รอรับ\nE2E-261118B-001\n\nFlash Express\n\nผู้รับ\nทดสอบ A 261118B\nห้อง ณ วันที่รับเข้า\nT-261118B-01\nวันเวลารับเข้า\n18 พ.ย. 2569 15:02\nเจ้าหน้าที่ผู้รับเข้า\nเจ้าหน้าที่ DormBox\nวันเวลารับออก\n—\nเจ้าหน้าที่ผู้ยืนยันรับออก\n—\nหมายเหตุ\nE2E updated\nแก้ไขข้อมูล\nยืนยันรับออก →\nDormBox · รับฝากความสุขทุกกล่อง ♡"
+    },
+    {
+      "id": "RES-03",
+      "status": "Pass",
+      "actual": {
+        "resident": "ทดสอบ A 261118B\te2e.a.261118b@example.test\tT-261118B-02\t✓ ใช้งาน\tแก้ไข →",
+        "historical": "เจ้าหน้าที่ DormBox\nเจ้าหน้าที่ DormBox\nออกจากระบบ ↗\nภาพรวม\nพัสดุ\nผู้พักอาศัย\nห้องพัก\nภาพรวม\n/\nรายการพัสดุ\nEVERY LITTLE DETAIL\nรายละเอียดพัสดุ\n↻ โหลดข้อมูลใหม่\n◷ รอรับ\nE2E-261118B-001\n\nFlash Express\n\nผู้รับ\nทดสอบ A 261118B\nห้อง ณ วันที่รับเข้า\nT-261118B-01\nวันเวลารับเข้า\n18 พ.ย. 2569 15:02\nเจ้าหน้าที่ผู้รับเข้า\nเจ้าหน้าที่ DormBox\nวันเวลารับออก\n—\nเจ้าหน้าที่ผู้ยืนยันรับออก\n—\nหมายเหตุ\nE2E updated\nแก้ไขข้อมูล\nยืนยันรับออก →\nDormBox · รับฝากความสุขทุกกล่อง ♡"
+      }
+    },
+    {
+      "id": "ROOM-04",
+      "status": "Pass",
+      "actual": {
+        "deletions": [
+          {
+            "suffix": "01",
+            "status": 409,
+            "error": "ลบห้องไม่ได้ เพราะมีผู้ใช้หรือพัสดุอ้างอิงอยู่"
+          },
+          {
+            "suffix": "02",
+            "status": 409,
+            "error": "ลบห้องไม่ได้ เพราะมีผู้ใช้หรือพัสดุอ้างอิงอยู่"
+          }
+        ],
+        "retained": "T-261118B-01\t9\t\nแก้ไข\nลบห้อง\n\nT-261118B-02\t9\t\nแก้ไข\nลบห้อง"
+      }
+    },
+    {
+      "id": "AUTH-04",
+      "status": "Pass",
+      "actual": {
+        "parcels": "ผู้พักอาศัย DormBox\nทดสอบ A 261118B\nออกจากระบบ ↗\nพัสดุของฉัน\nบัญชีของฉัน\nYOUR LITTLE PARCEL PAL\nพัสดุของฉัน\n↻ โหลดข้อมูลใหม่\nสถานะพัสดุ\nทั้งหมด\nรอรับ\nรับแล้ว\nเลขพัสดุ\tขนส่ง\tรับเข้าเมื่อ\tสถานะ\tรายละเอียด\nE2E-261118B-001\tFlash Express\t18 พ.ย. 2569 15:02\t◷ รอรับ\tเปิดดู →\n1 รายการ · หน้า 1\n← ก่อนหน้าถัดไป →\nDormBox · กล่องเล็ก ๆ ที่เราใส่ใจ ♡",
+        "account": "ผู้พักอาศัย DormBox\nทดสอบ A 261118B\nออกจากระบบ ↗\nพัสดุของฉัน\nบัญชีของฉัน\nYOUR LITTLE PARCEL PAL\nข้อมูลบัญชีของฉัน\n↻ โหลดข้อมูลใหม่\nบ้านของฉัน ♡\nชื่อ\nทดสอบ A 261118B\nอีเมล\ne2e.a.261118b@example.test\nห้องพักปัจจุบัน\nT-261118B-02\nชั้น\n9\n\nหากต้องการแก้ไขชื่อ อีเมล หรือข้อมูลห้องพัก กรุณาติดต่อเจ้าหน้าที่หอพัก\n\nออกจากระบบ ↗\nDormBox · กล่องเล็ก ๆ ที่เราใส่ใจ ♡",
+        "isolated": true
+      }
+    },
+    {
+      "id": "AUTH-05",
+      "status": "Pass",
+      "actual": [
+        {
+          "path": "/my-parcel.html?id=7",
+          "status": 200,
+          "body": "ผู้พักอาศัย DormBox\nทดสอบ A 261118B\nออกจากระบบ ↗\nพัสดุของฉัน\nบัญชีของฉัน\nYOUR LITTLE PARCEL PAL\nรายละเอียดพัสดุของฉัน\n↻ โหลดข้อมูลใหม่\n← กลับพัสดุของฉัน\n◷ รอรับ\nE2E-261118B-001\nบริษัทขนส่ง\nFlash Express\nผู้รับ\nทดสอบ A 261118B\nห้อง ณ วันที่รับเข้า\nT-261118B-01\nวันเวลารับเข้า\n18 พ.ย. 2569 15:02\nวันเวลารับออก\n—\nหมายเหตุ\nE2E updated\nDormBox · กล่องเล็ก ๆ ที่เราใส่ใจ ♡"
+        },
+        {
+          "path": "/my-parcel.html?id=8",
+          "status": 404,
+          "body": "ไม่พบข้อมูล\n\nไม่พบรายการที่ต้องการ\n\nกลับหน้าเข้าสู่ระบบ"
+        },
+        {
+          "path": "/admin.html",
+          "status": 403,
+          "body": "ไม่มีสิทธิ์เข้าถึง\n\nบัญชีนี้ไม่มีสิทธิ์เปิดหน้านี้\n\nกลับหน้าเข้าสู่ระบบ"
+        },
+        {
+          "path": "/rooms.html",
+          "status": 403,
+          "body": "ไม่มีสิทธิ์เข้าถึง\n\nบัญชีนี้ไม่มีสิทธิ์เปิดหน้านี้\n\nกลับหน้าเข้าสู่ระบบ"
+        },
+        {
+          "path": "/parcel-edit.html?id=7",
+          "status": 403,
+          "body": "ไม่มีสิทธิ์เข้าถึง\n\nบัญชีนี้ไม่มีสิทธิ์เปิดหน้านี้\n\nกลับหน้าเข้าสู่ระบบ"
+        }
+      ]
+    },
+    {
+      "id": "AUTH-06",
+      "status": "Pass",
+      "actual": {
+        "canceled": true,
+        "revoked": "http://localhost:3000/",
+        "disabledLogin": 401,
+        "restored": "ผู้พักอาศัย DormBox\nทดสอบ A 261118B\nออกจากระบบ ↗\nพัสดุของฉัน\nบัญชีของฉัน\nYOUR LITTLE PARCEL PAL\nพัสดุของฉัน\n↻ โหลดข้อมูลใหม่\nสถานะพัสดุ\nทั้งหมด\nรอรับ\nรับแล้ว\nเลขพัสดุ\tขนส่ง\tรับเข้าเมื่อ\tสถานะ\tรายละเอียด\nE2E-261118B-001\tFlash Express\t18 พ.ย. 2569 15:02\t◷ รอรับ\tเปิดดู →\n1 รายการ · หน้า 1\n← ก่อนหน้าถัดไป →\nDormBox · กล่องเล็ก ๆ ที่เราใส่ใจ ♡"
+      }
+    },
+    {
+      "id": "PAR-05",
+      "status": "Pass",
+      "actual": {
+        "canceled": true,
+        "picked": "เจ้าหน้าที่ DormBox\nเจ้าหน้าที่ DormBox\nออกจากระบบ ↗\nภาพรวม\nพัสดุ\nผู้พักอาศัย\nห้องพัก\nภาพรวม\n/\nรายการพัสดุ\nEVERY LITTLE DETAIL\nรายละเอียดพัสดุ\n↻ โหลดข้อมูลใหม่\n✓ รับแล้ว\nE2E-261118B-001\n\nFlash Express\n\nผู้รับ\nทดสอบ A 261118B\nห้อง ณ วันที่รับเข้า\nT-261118B-01\nวันเวลารับเข้า\n18 พ.ย. 2569 15:02\nเจ้าหน้าที่ผู้รับเข้า\nเจ้าหน้าที่ DormBox\nวันเวลารับออก\n18 พ.ย. 2569 15:03\nเจ้าหน้าที่ผู้ยืนยันรับออก\nเจ้าหน้าที่ DormBox\nหมายเหตุ\nE2E updated\n\nพัสดุนี้รับแล้ว ไม่สามารถแก้ไขหรือยืนยันรับออกซ้ำได้\n\nDormBox · รับฝากความสุขทุกกล่อง ♡",
+        "controls": {
+          "pickupVisible": false,
+          "editVisible": false
+        },
+        "before": "เจ้าหน้าที่ DormBox\nเจ้าหน้าที่ DormBox\nออกจากระบบ ↗\nYOUR DAILY PARCEL CORNER\nภาพรวมของหอเรา :)\nภาพรวม\nพัสดุ\nผู้พักอาศัย\nห้องพัก\n18 พฤศจิกายน 2569\n↻ อัปเดตข้อมูล\nพัสดุรอรับ\n4\nกล่องที่รอเจ้าของมารับ ↗\nรับแล้ว\n1\nส่งถึงมือเจ้าของแล้ว ↗\nกล่องใหม่มาแล้ว?\n\nฝากน้องกล่องจดไว้ให้ได้เลย\n\n＋ บันทึกพัสดุเข้า\nอัปเดต 18 พ.ย. 69 15:02\nพัสดุเข้าล่าสุด\n\n5 รายการล่าสุด เรียงตามเวลารับเข้า\n\nดูรายการทั้งหมด\n→\nพัสดุเข้าล่าสุด\nเลขพัสดุ / ขนส่ง\tผู้รับ\tห้อง\tรับเข้าเมื่อ\tสถานะ\nE2E-261118B-002\nKerry\n\tทดสอบ B 261118B\tT-261118B-02\t18 พ.ย. 69 15:02\t◷ รอรับ\nE2E-261118B-001\nFlash\n\tทดสอบ A 261118B\tT-261118B-01\t18 พ.ย. 69 15:02\t◷ รอรับ\n1234AAA-TH\nไปรษณีย์ไทย\n\tน้องออม\t102\t16 พ.ย. 69 14:08\t◷ รอรับ\nTEST-DB-0002\nFlash Express\n\tน้ำขิง ทดสอบ\t203\t8 พ.ย. 69 20:22\t✓ รับแล้ว\nTEST-DB-0001\nFlash Express\n\tน้ำขิง ทดสอบ\t203\t8 พ.ย. 69 20:19\t◷ รอรับ",
+        "after": "เจ้าหน้าที่ DormBox\nเจ้าหน้าที่ DormBox\nออกจากระบบ ↗\nYOUR DAILY PARCEL CORNER\nภาพรวมของหอเรา :)\nภาพรวม\nพัสดุ\nผู้พักอาศัย\nห้องพัก\n18 พฤศจิกายน 2569\n↻ อัปเดตข้อมูล\nพัสดุรอรับ\n3\nกล่องที่รอเจ้าของมารับ ↗\nรับแล้ว\n2\nส่งถึงมือเจ้าของแล้ว ↗\nกล่องใหม่มาแล้ว?\n\nฝากน้องกล่องจดไว้ให้ได้เลย\n\n＋ บันทึกพัสดุเข้า\nอัปเดต 18 พ.ย. 69 15:03\nพัสดุเข้าล่าสุด\n\n5 รายการล่าสุด เรียงตามเวลารับเข้า\n\nดูรายการทั้งหมด\n→\nพัสดุเข้าล่าสุด\nเลขพัสดุ / ขนส่ง\tผู้รับ\tห้อง\tรับเข้าเมื่อ\tสถานะ\nE2E-261118B-002\nKerry\n\tทดสอบ B 261118B\tT-261118B-02\t18 พ.ย. 69 15:02\t◷ รอรับ\nE2E-261118B-001\nFlash Express\n\tทดสอบ A 261118B\tT-261118B-01\t18 พ.ย. 69 15:02\t✓ รับแล้ว\n1234AAA-TH\nไปรษณีย์ไทย\n\tน้องออม\t102\t16 พ.ย. 69 14:08\t◷ รอรับ\nTEST-DB-0002\nFlash Express\n\tน้ำขิง ทดสอบ\t203\t8 พ.ย. 69 20:22\t✓ รับแล้ว\nTEST-DB-0001\nFlash Express\n\tน้ำขิง ทดสอบ\t203\t8 พ.ย. 69 20:19\t◷ รอรับ"
+      }
+    },
+    {
+      "id": "PAR-06",
+      "status": "Pass",
+      "actual": {
+        "disabled": true,
+        "edit": "เจ้าหน้าที่ DormBox\nเจ้าหน้าที่ DormBox\nออกจากระบบ ↗\nภาพรวม\nพัสดุ\nผู้พักอาศัย\nห้องพัก\nภาพรวม\n/\nรายการพัสดุ\nA LITTLE UPDATE\nแก้ไขพัสดุ\n↻ โหลดข้อมูลใหม่\n\nทดสอบ A 261118B · ห้อง ณ วันที่รับเข้า T-261118B-01\n\nเลขพัสดุ *\nบริษัทขนส่ง *\nหมายเหตุ (ไม่บังคับ)\n\nพัสดุนี้รับแล้ว ไม่สามารถแก้ไขได้\n\nกลับรายละเอียด\nบันทึกการแก้ไข →\nDormBox · รับฝากความสุขทุกกล่อง ♡",
+        "resident": "ผู้พักอาศัย DormBox\nทดสอบ A 261118B\nออกจากระบบ ↗\nพัสดุของฉัน\nบัญชีของฉัน\nYOUR LITTLE PARCEL PAL\nรายละเอียดพัสดุของฉัน\n↻ โหลดข้อมูลใหม่\n← กลับพัสดุของฉัน\n✓ รับแล้ว\nE2E-261118B-001\nบริษัทขนส่ง\nFlash Express\nผู้รับ\nทดสอบ A 261118B\nห้อง ณ วันที่รับเข้า\nT-261118B-01\nวันเวลารับเข้า\n18 พ.ย. 2569 15:02\nวันเวลารับออก\n18 พ.ย. 2569 15:03\nหมายเหตุ\nE2E updated\nDormBox · กล่องเล็ก ๆ ที่เราใส่ใจ ♡"
+      }
+    },
+    {
+      "id": "AUTH-07",
+      "status": "Pass",
+      "actual": {
+        "cookieRemoved": true,
+        "second": "http://localhost:3000/",
+        "back": "http://localhost:3000/",
+        "protectedUrl": "http://localhost:3000/",
+        "note": "Back caused concurrent redirect; waited for redirect and refreshed again."
+      }
+    },
+    {
+      "id": "AUTH-08",
+      "status": "Pass",
+      "actual": {
+        "cleared": "http://localhost:3000/",
+        "retainedUser": "ทดสอบ A 261118B",
+        "parcelStillExists": true
+      }
+    },
+    {
+      "id": "ERR-01",
+      "status": "Pass",
+      "actual": [
+        {
+          "id": "abc",
+          "status": 400,
+          "body": "ข้อมูลไม่ถูกต้อง\n\nรหัสรายการไม่ถูกต้อง\n\nกลับหน้าเข้าสู่ระบบ"
+        },
+        {
+          "id": "2147483647",
+          "status": 404,
+          "body": "ไม่พบข้อมูล\n\nไม่พบรายการที่ต้องการ\n\nกลับหน้าเข้าสู่ระบบ"
+        }
+      ]
+    },
+    {
+      "id": "ERR-02",
+      "status": "Pass",
+      "actual": {
+        "offline": "เชื่อมต่อไม่ได้ กรุณาลองโหลดใหม่",
+        "buttonEnabled": true,
+        "online": "E2E-261118B-002\nKerry\n\tทดสอบ B 261118B\tT-261118B-02\t◷ รอรับ\tเปิดดู →\nE2E-261118B-001\nFlash Express\n\tทดสอบ A 261118B\tT-261118B-01\t✓ รับแล้ว\tเปิดดู →\n1234AAA-TH\nไปรษณีย์ไทย\n\tน้องออม\t102\t◷ รอรับ\tเปิดดู →\nTEST-DB-0002\nFlash Express\n\tน้ำขิง ทดสอบ\t203\t✓ รับแล้ว\tเปิดดู →\nTEST-DB-0001\nFlash Express\n\tน้ำขิง ทดสอบ\t203\t◷ รอรับ\tเปิดดู →"
+      }
+    }
+  ],
+  "network": [
+    {
+      "url": "http://localhost:3000/my-parcels.html",
+      "method": "GET",
+      "status": 302
+    },
+    {
+      "url": "http://localhost:3000/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/login",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/admin.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/admin.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/rooms.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/rooms.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "POST",
+      "status": 409
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms/10",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/rooms.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms/10",
+      "method": "DELETE",
+      "status": 204
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/rooms.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/resident-new.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/resident-new.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "http://localhost:3000/residents.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/resident-new.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "http://localhost:3000/residents.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/resident-new.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "POST",
+      "status": 409
+    },
+    {
+      "url": "http://localhost:3000/residents.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/residents.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-new.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-new.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-new.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=8",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/8",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=8",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/8",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-new.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels",
+      "method": "POST",
+      "status": 409
+    },
+    {
+      "url": "http://localhost:3000/parcels.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=8",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/8",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=8",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/8",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcels.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/admin.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-edit.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/resident-edit.html?id=6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents/6",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/residents.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/rooms.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms/8",
+      "method": "DELETE",
+      "status": 409
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms/9",
+      "method": "DELETE",
+      "status": 409
+    },
+    {
+      "url": "http://localhost:3000/rooms.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-parcels.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/parcels/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-account.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-account.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-parcel.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-parcel.html?id=8",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/admin.html",
+      "method": "GET",
+      "status": 403
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/rooms.html",
+      "method": "GET",
+      "status": 403
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/parcel-edit.html?id=7",
+      "method": "GET",
+      "status": 403
+    },
+    {
+      "url": "http://localhost:3000/resident-edit.html?id=6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-account.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents/6",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/residents.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-account.html",
+      "method": "GET",
+      "status": 302
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/login",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:3000/resident-edit.html?id=6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents/6",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/residents.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-parcels.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/parcels/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7/pickup",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/admin.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-edit.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-parcels.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/parcels/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/parcels/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-parcel.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-account.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/logout",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-parcel.html?id=7",
+      "method": "GET",
+      "status": 302
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-parcels.html",
+      "method": "GET",
+      "status": 302
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-account.html",
+      "method": "GET",
+      "status": 302
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-parcels.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/parcels/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/my-parcels.html",
+      "method": "GET",
+      "status": 302
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "session": "resident",
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:3000/resident-edit.html?id=6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels/7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=abc",
+      "method": "GET",
+      "status": 400
+    },
+    {
+      "url": "http://localhost:3000/parcel-detail.html?id=2147483647",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "url": "http://localhost:3000/parcels.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/parcels",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/resident-edit.html?id=6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents/6",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/residents.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/resident-edit.html?id=7",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents/7",
+      "method": "PATCH",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/residents.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/residents.html",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/residents",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/logout",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/v1/auth/me",
+      "method": "GET",
+      "status": 401
+    }
+  ],
+  "cleanup": {
+    "residents": "ทดสอบ A 261118B\te2e.a.261118b@example.test\tT-261118B-02\tปิดบัญชี\tแก้ไข →\nทดสอบ B 261118B\te2e.b.261118b@example.test\tT-261118B-02\tปิดบัญชี\tแก้ไข →",
+    "networkOnline": true,
+    "staffLoggedOut": true,
+    "residentLoggedOut": true
+  },
+  "environment": {
+    "run": "261118B",
+    "date": "2026-11-18",
+    "timezone": "Asia/Bangkok",
+    "browser": "Chrome 153.0.8010.48",
+    "mode": "headed (Chrome process has no --headless flag)",
+    "os": "macOS",
+    "baseURL": "http://localhost:3000",
+    "tester": "Codex via Playwright MCP",
+    "residentSession": "isolated non-persistent BrowserContext"
+  },
+  "ids": {
+    "rooms": {
+      "R1": 8,
+      "R2": 9,
+      "deleted": 10
+    },
+    "users": {
+      "A": 6,
+      "B": 7
+    },
+    "parcels": {
+      "P1": 7,
+      "P2": 8
+    }
+  }
+}

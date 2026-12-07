@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe08a"><title><%= title %></title>
+<%- include('partials/fonts') %>
+  <link rel="icon" href="/img/icon-parcel-waiting.png"><link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/my-pages.js"></script>
+  <link rel="stylesheet" href="/parcel-pages.css"><link rel="stylesheet" href="/staff-nav.css"><link rel="stylesheet" href="/fonts.css">
+</head>
+<body data-page="my-parcels">  <%- include('partials/header') %>
+<div id="access" class="access" hidden role="status">กำลังตรวจสอบบัญชี…</div><main id="page"><%- include('partials/navigation') %><div class="page-heading"><div><span class="eyebrow">YOUR LITTLE PARCEL PAL</span><h1>พัสดุของฉัน</h1></div><button id="reload" class="text-button">↻ โหลดข้อมูลใหม่</button></div><p id="error" class="error" role="alert" hidden></p><p id="loading" class="hint" hidden role="status">กำลังโหลด…</p><div id="content"><section class="panel page-panel"><label for="filter">สถานะพัสดุ</label><select id="filter"><option value="">ทั้งหมด</option><option value="WAITING">รอรับ</option><option value="PICKED_UP">รับแล้ว</option></select><div class="table-scroll"><table><thead><tr><th>เลขพัสดุ</th><th>ขนส่ง</th><th>รับเข้าเมื่อ</th><th>สถานะ</th><th>รายละเอียด</th></tr></thead><tbody id="rows"><%- include('partials/rows', { items: records, table: pageName }) %></tbody></table></div><div id="empty" class="empty" hidden><img src="/img/mascot-all-clear.png" alt="น้องกล่องกำลังพัก"><h2>ยังไม่มีพัสดุในรายการนี้</h2><p>ลองเปลี่ยนตัวกรอง หรือกลับมาเช็กเมื่อมีกล่องใหม่มาถึงนะ</p></div><div class="pagination"><span id="count" role="status"></span><div><button id="prev" class="secondary">← ก่อนหน้า</button><button id="next" class="secondary">ถัดไป →</button></div></div></section></div><footer>DormBox · กล่องเล็ก ๆ ที่เราใส่ใจ ♡</footer></main></body></html>

@@ -1,0 +1,53 @@
+{
+  "rooms": [
+    {
+      "id": 8,
+      "room_number": "T-261118B-01",
+      "floor": 9
+    },
+    {
+      "id": 9,
+      "room_number": "T-261118B-02",
+      "floor": 9
+    }
+  ],
+  "users": [
+    {
+      "id": 6,
+      "full_name": "ทดสอบ A 261118B",
+      "email": "e2e.a.261118b@example.test",
+      "room_id": 9,
+      "is_active": false
+    },
+    {
+      "id": 7,
+      "full_name": "ทดสอบ B 261118B",
+      "email": "e2e.b.261118b@example.test",
+      "room_id": 9,
+      "is_active": false
+    }
+  ],
+  "parcels": [
+    {
+      "id": 7,
+      "tracking_number": "E2E-261118B-001",
+      "status": "PICKED_UP"
+    },
+    {
+      "id": 8,
+      "tracking_number": "E2E-261118B-002",
+      "status": "WAITING"
+    }
+  ],
+  "missingId2147483647": 0,
+  "totals": [
+    {
+      "status": "PICKED_UP",
+      "count": 2
+    },
+    {
+      "status": "WAITING",
+      "count": 3
+    }
+  ]
+}

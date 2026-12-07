@@ -1,0 +1,7 @@
+<nav class="staff-nav" aria-label="<%= user.role === 'ADMIN' ? 'เมนูเจ้าหน้าที่' : 'เมนูผู้พักอาศัย' %>">
+  <span class="nav-mascot" aria-hidden="true"><img src="/img/dormbox-mascot.png" alt="" width="35" height="35"></span>
+  <% const links = user.role === 'ADMIN' ? [['admin', 'ภาพรวม'], ['parcels', 'พัสดุ'], ['residents', 'ผู้พักอาศัย'], ['rooms', 'ห้องพัก']] : [['my-parcels', 'พัสดุของฉัน'], ['my-account', 'บัญชีของฉัน']]; %>
+  <% for (const [page, label] of links) { %>
+    <a href="/<%= page %>.html" <% if (activeNav === page) { %>aria-current="page"<% } %>><%= label %></a>
+  <% } %>
+</nav>

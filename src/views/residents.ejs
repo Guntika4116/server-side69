@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe08a"><title><%= title %></title>
+<%- include('partials/fonts') %>
+  <link rel="icon" href="/img/icon-parcel-waiting.png"><link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/staff-pages.js"></script>
+  <link rel="stylesheet" href="/parcel-pages.css"><link rel="stylesheet" href="/staff-pages.css"><link rel="stylesheet" href="/staff-nav.css"><link rel="stylesheet" href="/fonts.css">
+</head>
+<body data-page="residents">
+  <%- include('partials/header') %>
+<div id="access" class="access" hidden role="status">กำลังตรวจสอบบัญชี…</div><main id="page"><%- include('partials/navigation') %><div class="page-heading"><div><span class="eyebrow">OUR LITTLE COMMUNITY</span><h1>รายชื่อผู้พักอาศัย</h1></div><button id="reload" class="text-button">↻ โหลดข้อมูลใหม่</button></div><p id="notice" class="notice" role="status" hidden></p><p id="error" class="error" role="alert" hidden></p><p id="loading" class="hint" hidden role="status">กำลังโหลด…</p><div id="content"><div class="heading-actions"><a class="primary" href="/resident-new.html">＋ เพิ่มผู้พักอาศัย</a></div><section class="panel page-panel"><label for="search">ค้นหาผู้พักอาศัย</label><input id="search" type="search" placeholder="ชื่อ อีเมล หรือเลขห้อง"><div class="table-scroll staff-table"><table><thead><tr><th scope="col">ชื่อ</th><th scope="col">อีเมล</th><th scope="col">ห้อง</th><th scope="col">สถานะบัญชี</th><th scope="col">จัดการ</th></tr></thead><tbody id="rows"><%- include('partials/rows', { items: records, table: pageName }) %></tbody></table></div><div class="empty" id="empty" hidden><img src="/img/mascot-all-clear.png" alt=""><h2>ไม่พบผู้พักอาศัย</h2><p>ลองเปลี่ยนคำค้นหา หรือเพิ่มบัญชีผู้พักอาศัยคนแรก</p></div><div class="pagination"><span id="count" role="status"></span><div><button id="previous" class="secondary">← ก่อนหน้า</button><button id="next" class="secondary">ถัดไป →</button></div></div></section></div><footer>DormBox · รับฝากความสุขทุกกล่อง ♡</footer></main></body></html>

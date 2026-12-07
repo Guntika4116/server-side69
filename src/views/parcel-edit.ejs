@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe08a"><title><%= title %></title>
+<%- include('partials/fonts') %>
+  <link rel="icon" href="/img/icon-parcel-waiting.png"><link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/parcel-pages.js"></script>
+  <link rel="stylesheet" href="/parcel-pages.css"><link rel="stylesheet" href="/staff-nav.css"><link rel="stylesheet" href="/fonts.css">
+</head>
+<body data-page="parcel-edit">
+  <%- include('partials/header') %>
+<div id="access" class="access" role="status">กำลังตรวจสอบบัญชี…</div><main id="page" hidden><%- include('partials/navigation') %><nav class="breadcrumbs" aria-label="เมนูเจ้าหน้าที่"><a href="/admin.html">ภาพรวม</a><span>/</span><a href="/parcels.html">รายการพัสดุ</a></nav><div class="page-heading"><div><span class="eyebrow">A LITTLE UPDATE</span><h1>แก้ไขพัสดุ</h1></div><button id="reload" class="text-button">↻ โหลดข้อมูลใหม่</button></div><p id="notice" class="notice" role="status" hidden></p><p id="error" class="error" role="alert" hidden></p><p id="loading" class="hint" role="status">กำลังโหลด…</p><div id="content" hidden><section class="panel page-panel form-panel"><p id="edit-context" class="room-note"></p><form id="parcel-form"><fieldset id="fields" disabled><label for="tracking-input">เลขพัสดุ <span aria-hidden="true">*</span></label><input id="tracking-input" name="tracking_number" value="<%= record?.tracking_number ?? '' %>" required maxlength="100" autocomplete="off"><label for="courier-input">บริษัทขนส่ง <span aria-hidden="true">*</span></label><input id="courier-input" name="courier" value="<%= record?.courier ?? '' %>" required maxlength="50"><label for="note-input">หมายเหตุ (ไม่บังคับ)</label><textarea id="note-input" name="note" maxlength="1000" rows="3"><%= record?.note ?? '' %></textarea></fieldset><p id="form-error" class="error" role="alert" hidden></p><div class="form-actions"><a id="cancel-edit" href="/parcels.html" class="secondary">กลับรายละเอียด</a><button id="save" class="primary" disabled>บันทึกการแก้ไข →</button></div></form></section></div><footer>DormBox · รับฝากความสุขทุกกล่อง ♡</footer></main></body></html>

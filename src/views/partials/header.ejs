@@ -1,0 +1,5 @@
+<header class="topbar">
+  <a href="<%= user.role === 'ADMIN' ? '/admin.html' : '/my-parcels.html' %>" aria-label="DormBox"><img class="logo" src="/img/dormbox-logo.png" alt="DormBox" width="2172" height="724"></a>
+  <span class="staff-label"><%= user.role === 'ADMIN' ? 'เจ้าหน้าที่ DormBox' : 'ผู้พักอาศัย DormBox' %></span>
+  <div class="account"><span><%= user.full_name %></span> <button id="logout" class="text-button" disabled>ออกจากระบบ ↗</button></div>
+</header>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe08a"><title><%= title %></title>
+<%- include('partials/fonts') %>
+  <link rel="icon" href="/img/icon-parcel-waiting.png"><link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.js"></script>
+  <link rel="stylesheet" href="/staff-nav.css"><link rel="stylesheet" href="/fonts.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <div id="access" class="access" hidden role="status">น้องกล่องกำลังเตรียมข้อมูลให้…</div>
+  <main id="dashboard">
+    <div class="page-heading dashboard-heading"><div><span class="eyebrow">YOUR DAILY PARCEL CORNER</span><h1>ภาพรวมของหอเรา <span aria-hidden="true">:)</span></h1></div><%- include('partials/navigation') %><div class="date-box"><span id="today"></span><button class="text-button" id="refresh">↻ อัปเดตข้อมูล</button></div></div>
+    <div class="notice" id="notice" role="status" hidden></div>
+    <div class="error" id="load-error" role="alert" hidden></div>
+    <section class="overview" aria-label="สรุปพัสดุ">
+      <button class="stat waiting" data-list="WAITING" disabled><div><span class="stat-label">พัสดุรอรับ</span><strong id="waiting-count"><%= records.filter(p => p.status === "WAITING").length %></strong><span class="stat-caption">กล่องที่รอเจ้าของมารับ <span aria-hidden="true">↗</span></span></div><img src="/img/icon-parcel-waiting.png" alt="" width="1254" height="1254"></button>
+      <button class="stat collected" data-list="PICKED_UP" disabled><div><span class="stat-label">รับแล้ว</span><strong id="collected-count"><%= records.filter(p => p.status === "PICKED_UP").length %></strong><span class="stat-caption">ส่งถึงมือเจ้าของแล้ว <span aria-hidden="true">↗</span></span></div><img src="/img/icon-parcel-collected.png" alt="" width="1254" height="1254"></button>
+      <aside class="mascot-card"><img src="/img/mascot-new-parcel.png" alt="น้องกล่องกอดพัสดุ" width="1254" height="1254"><div><strong>กล่องใหม่มาแล้ว?</strong><p>ฝากน้องกล่องจดไว้ให้ได้เลย</p><button class="primary" data-create>＋ บันทึกพัสดุเข้า</button></div></aside>
+    </section>
+    <div class="summary-note"><span></span><span id="updated" role="status">กำลังโหลดข้อมูล…</span></div>
+    <section class="panel" aria-labelledby="recent-title">
+      <div class="panel-heading"><div><h2 id="recent-title">พัสดุเข้าล่าสุด</h2><p>5 รายการล่าสุด เรียงตามเวลารับเข้า</p></div><button class="secondary" data-list="" disabled>ดูรายการทั้งหมด <span aria-hidden="true">→</span></button></div>
+      <div class="table-scroll"><table><caption class="sr-only">พัสดุเข้าล่าสุด</caption><thead><tr><th scope="col">เลขพัสดุ / ขนส่ง</th><th scope="col">ผู้รับ</th><th scope="col">ห้อง</th><th scope="col">รับเข้าเมื่อ</th><th scope="col">สถานะ</th></tr></thead><tbody id="recent-rows"><%- include('partials/rows', { items: records.slice(0, 5), table: pageName }) %></tbody></table></div>
+      <div class="empty" id="recent-empty" hidden><img src="/img/mascot-all-clear.png" alt="" width="1254" height="1254"><h3>ยังไม่มีพัสดุในระบบ</h3><p>เมื่อมีกล่องแรกมาถึง บันทึกพัสดุเข้าได้เลยนะ</p><button class="primary" data-create>＋ บันทึกพัสดุเข้า</button></div>
+      <p class="table-status" id="recent-status" role="status">กำลังโหลดรายการ…</p>
+    </section>
+
+  </main>
+</body>
+</html>

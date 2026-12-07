@@ -1,0 +1,16 @@
+<% for (const item of items.slice(0, table === 'admin' ? 5 : 15)) { %>
+<tr>
+<% if (table === 'rooms') { %>
+  <td><%= item.room_number %></td><td><%= item.floor %></td><td>กำลังเตรียมปุ่มจัดการ…</td>
+<% } else if (table === 'residents') { %>
+  <td><%= item.full_name %></td><td><%= item.email %></td><td><%= item.room_number %></td><td><%= item.is_active ? 'ใช้งาน' : 'ปิดใช้งาน' %></td><td><a href="/resident-edit.html?id=<%= item.id %>">แก้ไข →</a></td>
+<% } else { %>
+  <td><a href="/<%= table === 'my-parcels' ? 'my-parcel' : 'parcel-detail' %>.html?id=<%= item.id %>"><%= item.tracking_number %></a><% if (table !== 'my-parcels') { %><small><%= item.courier %></small><% } %></td>
+  <% if (table === 'my-parcels') { %><td><%= item.courier %></td><td><%= formatTime(item.received_at) %></td>
+  <% } else { %><td><%= item.recipient_name %></td><td><%= item.room_number_at_receipt %></td><% } %>
+  <% if (table === 'admin') { %><td><%= formatTime(item.received_at) %></td><% } %>
+  <td><span class="<%= item.status === 'WAITING' ? 'badge' : 'badge done' %>"><%= item.status === 'WAITING' ? '◷ รอรับ' : '✓ รับแล้ว' %></span></td>
+  <% if (table !== 'admin') { %><td><a href="/<%= table === 'my-parcels' ? 'my-parcel' : 'parcel-detail' %>.html?id=<%= item.id %>">เปิดดู →</a></td><% } %>
+<% } %>
+</tr>
+<% } %>

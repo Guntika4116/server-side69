@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe08a">
+  <meta name="description" content="DormBox เพื่อนดูแลพัสดุประจำหอ เข้าสู่ระบบเพื่อเช็กพัสดุของคุณ">
+  <title><%= title %></title>
+<%- include('partials/fonts') %>
+  <link rel="icon" type="image/png" href="/img/icon-parcel-waiting.png">
+  <link rel="stylesheet" href="/login.css">
+  <script src="/login.js" defer></script>
+  <link rel="stylesheet" href="/fonts.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/" aria-label="DormBox หน้าแรก"><img src="/img/dormbox-logo.png" alt="DormBox" width="2172" height="724"></a>
+    <span class="header-note">เรื่องพัสดุ… ให้น้องกล่องดูแล</span>
+    <button class="help-link" type="button" id="help-open">ต้องการความช่วยเหลือ <span aria-hidden="true">↗</span></button>
+  </header>
+  <main class="layout">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <span class="sticker">YOUR LITTLE PARCEL PAL</span>
+        <h1 id="welcome-title">พัสดุถึงหอแล้ว<br><span>ความสุขก็เหมือนกัน :)</span></h1>
+        <p>ให้น้องกล่องช่วยดูแลพัสดุของคุณ<br>เช็กง่าย รับสะดวก ไม่พลาดกล่องโปรด</p>
+      </div>
+      <div class="illustration">
+        <span class="hello" aria-hidden="true">ก๊อก ก๊อก!</span>
+        <img src="/img/mascot-welcome.png" alt="น้องกล่องโบกมือต้อนรับอยู่ข้างประตู" width="1254" height="1254" fetchpriority="high">
+        <span class="parcel-note" aria-hidden="true">ส่งความสุข<br>ถึงหน้าหอ ♡</span>
+      </div>
+    </section>
+    <section class="form-side" aria-labelledby="form-title">
+      <div class="form-content">
+        <div id="login-panel">
+          <span class="eyebrow">HELLO AGAIN!</span>
+          <h2 id="form-title">ยินดีต้อนรับกลับบ้าน</h2>
+          <p class="intro">เข้าสู่ระบบ แล้วมาดูกันว่ามีอะไรส่งถึงคุณบ้าง</p>
+          <form id="login-form">
+            <label for="email">อีเมล</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="username" maxlength="255" required>
+            <div class="label-row"><label for="password">รหัสผ่าน</label><button class="text-button" id="password-help" type="button">ลืมรหัสผ่าน?</button></div>
+            <div class="password-field">
+              <input id="password" name="password" type="password" placeholder="กรอกรหัสผ่านของคุณ" autocomplete="current-password" required>
+              <button id="toggle-password" type="button" aria-label="แสดงรหัสผ่าน" aria-pressed="false">แสดง</button>
+            </div>
+            <p id="login-error" class="error" role="alert" hidden></p>
+            <button class="primary" id="submit" type="submit"><span id="submit-label">เข้าสู่ระบบ</span><span aria-hidden="true">→</span></button>
+            <p class="session-note" id="session-status" role="status" aria-live="polite">กำลังตรวจสอบการเข้าสู่ระบบ…</p>
+          </form>
+        </div>
+        <section id="success-panel" class="success" aria-labelledby="success-title" hidden>
+          <img src="/img/mascot-success.png" alt="" width="1254" height="1254">
+          <span class="eyebrow">WELCOME HOME</span>
+          <h2 id="success-title" tabindex="-1">เข้าสู่ระบบแล้ว!</h2>
+          <p id="greeting"></p>
+          <a class="primary" href="/test-ui.html">ไปดูพัสดุกัน <span aria-hidden="true">→</span></a>
+          <button id="logout" class="text-button switch-account" type="button">ออกจากระบบ / เปลี่ยนบัญชี</button>
+          <p id="logout-error" class="error" role="alert" hidden></p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span>by · Kantika Jangtaisong 66070012</span><span>Made for a happier dorm.</span></footer>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-content"><span class="eyebrow">LET’S GET YOU HOME</span><h2 id="help-title">ให้น้องกล่องช่วยนะ</h2><p>หากยังไม่มีบัญชี ลืมรหัสผ่าน หรือบัญชีถูกปิดใช้งาน กรุณาติดต่อเจ้าหน้าที่หอพักเพื่อขอความช่วยเหลือ</p><p>โทร. 061-123-1234<br>Line: @dormbox123</p><form method="dialog"><button class="primary">เข้าใจแล้ว <span aria-hidden="true">♡</span></button></form></div>
+  </dialog>
+</body>
+</html>

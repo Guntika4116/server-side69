@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules
+coverage
+.playwright-mcp
+tests
+docs
+sql
+src/check-db.js
+src/create-admin.js

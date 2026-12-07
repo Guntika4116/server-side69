@@ -1,0 +1,31 @@
+{
+  "name": "dormbox",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dev": "node --env-file=.env --watch src/server.js",
+    "start": "node --env-file=.env src/server.js",
+    "db:check": "node --env-file=.env src/check-db.js",
+    "admin:create": "node --env-file=.env src/create-admin.js",
+    "test:staff-flow": "node --env-file=.env tests/staff-flow.mjs",
+    "test:parcels-flow": "node --env-file=.env tests/parcels-flow.mjs",
+    "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:unit:coverage": "npm run test:unit -- --coverage"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "pg": "^8.23.1"
+  },
+  "type": "module",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}

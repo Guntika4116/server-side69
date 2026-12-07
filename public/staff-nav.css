@@ -1,0 +1,69 @@
+/* Floating navigation shared by every staff page. */
+main { padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px)); }
+html { scroll-padding-bottom:120px; }
+.staff-nav {
+  position:fixed;
+  z-index:30;
+  left:50%;
+  bottom:calc(22px + env(safe-area-inset-bottom, 0px));
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:max-content;
+  max-width:calc(100% - 28px);
+  margin:0;
+  padding:7px;
+  border:2px solid #30261f;
+  border-radius:999px;
+  background:#30261f;
+  box-shadow:0 12px 30px #30261f38, inset 0 1px 0 #ffffff24;
+  font-family:var(--font-heading);
+}
+.nav-mascot {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:var(--cream);
+  margin-right:5px;
+}
+.nav-mascot img { width:35px; height:35px; object-fit:contain; }
+.staff-nav a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:10px 19px;
+  border:1px solid transparent;
+  border-radius:999px;
+  color:#fff8e7;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:500;
+  white-space:nowrap;
+  transition:background .16s, color .16s;
+}
+.staff-nav a:hover { background:#514338; }
+.staff-nav a[aria-current="page"] {
+  background:var(--yellow);
+  color:var(--ink);
+  font-weight:700;
+  box-shadow:0 2px 5px #00000018;
+}
+.staff-nav a:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
+.staff-nav a[aria-current="page"]:focus-visible { outline-color:var(--cream); }
+@media(max-width:650px) {
+  .staff-nav { gap:2px; padding:6px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .staff-nav a { padding:10px 13px; font-size:12px; }
+}
+@media(max-width:520px) {
+  .nav-mascot { display:none; }
+  .staff-nav { width:max-content; max-width:calc(100% - 20px); }
+  .staff-nav a { padding:10px 11px; font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) { .staff-nav a { transition:none; } }

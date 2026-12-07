@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %></title>
+<%- include('partials/fonts') %>
+<style>
+  body { font-family: var(--font-body); max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+  section { border-top: 1px solid #ccc; padding: 12px 0; }
+  label { display: block; margin: 8px 0; }
+  input, select, textarea, button { font: inherit; padding: 5px; max-width: 100%; box-sizing: border-box; }
+  button { cursor: pointer; margin: 4px 4px 4px 0; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f4f4; padding: 12px; }
+  .scroll { overflow-x: auto; }
+</style>
+<link rel="stylesheet" href="/fonts.css">
+<h1>DormBox — หน้าทดสอบ</h1>
+<p>ใช้ข้อมูลจริงในฐานข้อมูลที่เชื่อมต่ออยู่ การเพิ่ม แก้ไข และรับออกจะบันทึกจริง</p>
+<p id="session" role="status">กำลังตรวจสอบการเข้าสู่ระบบ…</p>
+<section>
+  <h2>1. เข้าสู่ระบบ</h2>
+  <form id="login">
+    <label>อีเมล <input name="email" type="email" autocomplete="username" required></label>
+    <label>รหัสผ่าน <input name="password" type="password" autocomplete="current-password" required></label>
+    <button>เข้าสู่ระบบ</button>
+  </form>
+  <button id="me">ตรวจบัญชีปัจจุบัน</button>
+  <button id="logout">ออกจากระบบ</button>
+</section>
+<section>
+  <h2>2. รายการพัสดุ</h2>
+  <label>สถานะ <select id="status"><option value="">ทั้งหมด</option><option value="WAITING">รอรับ</option><option value="PICKED_UP">รับแล้ว</option></select></label>
+  <button id="load">โหลดรายการตามสิทธิ์</button>
+  <p>เจ้าหน้าที่ดูทั้งหมด ผู้พักอาศัยดูเฉพาะของตนเอง</p>
+  <div class="scroll"><table>
+    <thead><tr><th>ID</th><th>เลขพัสดุ</th><th>ขนส่ง</th><th>ผู้รับ / ห้อง</th><th>สถานะ</th><th>เลือก</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+<section>
+  <h2>3. เพิ่มพัสดุ (เจ้าหน้าที่)</h2>
+  <button id="residents">โหลดผู้พักอาศัย</button>
+  <pre id="resident-list">ยังไม่ได้โหลดผู้พักอาศัย</pre>
+  <form id="create">
+    <label>รหัสผู้รับ <input name="recipient_id" type="number" min="1" max="2147483647" required></label>
+    <label>เลขพัสดุ <input name="tracking_number" maxlength="100" required></label>
+    <label>บริษัทขนส่ง <input name="courier" maxlength="50" required></label>
+    <label>หมายเหตุ <textarea name="note" maxlength="1000"></textarea></label>
+    <button>บันทึกพัสดุเข้า</button>
+  </form>
+</section>
+<section>
+  <h2>4. รายละเอียด / แก้ไข / รับออก</h2>
+  <label>รหัสพัสดุ <input id="parcel-id" type="number" min="1" max="2147483647"></label>
+  <button id="detail">ดูรายละเอียด</button>
+  <button id="pickup">ยืนยันรับออก (เจ้าหน้าที่)</button>
+  <p>กดดูรายละเอียดก่อนแก้ไข ช่องด้านล่างจะเติมข้อมูลของพัสดุที่เลือก</p>
+  <form id="edit">
+    <label>เลขพัสดุ <input name="tracking_number" maxlength="100" required></label>
+    <label>บริษัทขนส่ง <input name="courier" maxlength="50" required></label>
+    <label>หมายเหตุ <textarea name="note" maxlength="1000"></textarea></label>
+    <button id="save-edit" disabled>บันทึกการแก้ไข (เจ้าหน้าที่)</button>
+  </form>
+</section>
+<section>
+  <h2>ผลลัพธ์ล่าสุดจาก API</h2>
+  <p id="result-status" role="status" aria-live="polite">ยังไม่มีคำขอ</p>
+  <pre id="result">—</pre>
+</section>
+<script src="/app.js" defer></script>
+</html>

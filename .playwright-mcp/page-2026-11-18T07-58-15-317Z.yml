@@ -1,0 +1,39 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "DormBox หน้าแรก" [ref=e3] [cursor=pointer]:
+      - /url: /
+      - img "DormBox" [ref=e4]
+    - generic [ref=e5]: เรื่องพัสดุ… ให้น้องกล่องดูแล
+    - button "ต้องการความช่วยเหลือ" [ref=e6] [cursor=pointer]: ต้องการความช่วยเหลือ ↗
+  - main [ref=e7]:
+    - region "พัสดุถึงหอแล้ว ความสุขก็เหมือนกัน :)" [ref=e8]:
+      - generic [ref=e9]:
+        - generic [ref=e10]: YOUR LITTLE PARCEL PAL
+        - heading "พัสดุถึงหอแล้ว ความสุขก็เหมือนกัน :)" [level=1] [ref=e11]: พัสดุถึงหอแล้วความสุขก็เหมือนกัน :)
+        - paragraph [ref=e12]: ให้น้องกล่องช่วยดูแลพัสดุของคุณเช็กง่าย รับสะดวก ไม่พลาดกล่องโปรด
+      - generic [ref=e13]:
+        - generic [aria-hidden] [ref=e14]: ก๊อก ก๊อก!
+        - img "น้องกล่องโบกมือต้อนรับอยู่ข้างประตู" [ref=e15]
+        - generic [aria-hidden] [ref=e16]: ส่งความสุขถึงหน้าหอ ♡
+    - region "ยินดีต้อนรับกลับบ้าน" [ref=e18]:
+      - generic [ref=e20]:
+        - generic [ref=e21]: HELLO AGAIN!
+        - heading "ยินดีต้อนรับกลับบ้าน" [level=2] [ref=e22]
+        - paragraph [ref=e23]: เข้าสู่ระบบ แล้วมาดูกันว่ามีอะไรส่งถึงคุณบ้าง
+        - generic [ref=e24]:
+          - generic [ref=e25]: อีเมล
+          - textbox "อีเมล" [ref=e26]:
+            - /placeholder: you@example.com
+          - generic [ref=e27]:
+            - generic [ref=e28]: รหัสผ่าน
+            - button "ลืมรหัสผ่าน?" [ref=e29] [cursor=pointer]
+          - generic [ref=e30]:
+            - textbox "รหัสผ่าน" [ref=e31]:
+              - /placeholder: กรอกรหัสผ่านของคุณ
+            - button "แสดงรหัสผ่าน" [ref=e32] [cursor=pointer]: แสดง
+          - button "เข้าสู่ระบบ" [ref=e33] [cursor=pointer]:
+            - generic [aria-hidden] [ref=e35]: →
+          - status
+  - contentinfo [ref=e36]:
+    - generic [ref=e37]: by · Kantika Jangtaisong 66070012
+    - generic [ref=e38]: Made for a happier dorm.
